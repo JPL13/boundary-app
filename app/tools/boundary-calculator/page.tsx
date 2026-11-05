@@ -67,19 +67,47 @@ export default function BoundaryCalculatorPage() {
           </div>
           {result ? (
             <div className="result-body">
-              <div className="ownership">
+              <div className="ownership-card">
                 <div>
-                  <p className="result-label">TASK OWNERSHIP</p>
-                  <p className="owner">{result.owner}</p>
+                  <p className="metric-kicker">TARGET METRIC</p>
+                  <p className="metric-title">Task ownership</p>
                 </div>
-                <p className="percentage">{result.ownershipPercentage}<span>%</span></p>
+                <div className="ownership-result">
+                  <span className="owner">{result.owner}</span>
+                  <span className="percentage">({result.ownershipPercentage}%)</span>
+                </div>
               </div>
+
+              <div className="cpu-card">
+                <div className="cpu-head">
+                  <div>
+                    <p className="metric-kicker">Background CPU load</p>
+                    <p className="metric-title">Estimated mental friction</p>
+                  </div>
+                  <p className={`cpu-value${result.cpuLoad > 80 ? " is-high" : ""}`}>{result.cpuLoad}%</p>
+                </div>
+                <div
+                  className="load-track"
+                  role="meter"
+                  aria-label="Estimated background CPU load"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={result.cpuLoad}
+                  aria-valuetext={`${result.cpuLoad}% estimated background load`}
+                >
+                  <span className={`load-fill${result.cpuLoad > 80 ? " is-high" : ""}`} style={{ width: `${result.cpuLoad}%` }} />
+                </div>
+                <div className="cpu-scale" aria-hidden="true">
+                  <span>0%</span><span>50%</span><span>100%</span>
+                </div>
+              </div>
+
               <div className="result-block">
-                <p className="result-label">SUGGESTED PROTOCOL / {result.systemAction}</p>
+                <p className="result-label">RECOMMENDED PROTOCOL / {result.systemAction}</p>
                 <p>{result.actionableStep}</p>
               </div>
-              <div className="result-block">
-                <p className="result-label">A DIFFERENT FRAME</p>
+              <div className="mindset-block">
+                <p className="result-label">MINDSET SHIFT</p>
                 <p>{result.mindsetShift}</p>
               </div>
             </div>
@@ -88,7 +116,7 @@ export default function BoundaryCalculatorPage() {
               <span aria-hidden="true">//</span> Add a situation above to generate a reflection.
             </p>
           )}
-          <p className="readout-foot">A prompt for reflection, not a verdict. Use your judgment.</p>
+          <p className="readout-foot">Keyword-based estimates for reflection, not measurements or verdicts. Use your judgment.</p>
         </section>
 
         <footer className="footer">
