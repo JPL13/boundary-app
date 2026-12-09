@@ -20,7 +20,9 @@ type Copy = {
   nextStep: string; owns: string; notOwns: string; defaultRule: string; editable: string;
   tones: Record<ReplyTone, string>; copy: string; copied: string; copyFailed: string; downloadFailed: string; cardTitle: string;
   copyCard: string; downloadPng: string; downloaded: string; noResult: string; editNote: string;
-  crossTools: string; boundaryCheck: string; currentTool: string; uncertainty: string; home: string; footer: string;
+  crossTools: string; boundaryCheck: string; currentTool: string; footer: string;
+  nextToolsTitle: string; nextToolsLead: string; boundaryStep: string; boundaryDescription: string; boundaryLink: string;
+  sandboxStep: string; sandboxDescription: string; sandboxLink: string;
   start: string; warmTail: Record<Relationship, Record<Capacity, string>>;
   clearTail: Record<Relationship, Record<Capacity, string>>;
   briefTail: Record<Relationship, Record<Capacity, string>>;
@@ -56,8 +58,15 @@ const COPY: Record<Language, Copy> = {
     cardTitle: "BOUNDARY NOTE", copyCard: "COPY NOTE", downloadPng: "DOWNLOAD PNG",
     downloaded: "PNG card downloaded.", noResult: "Add a situation and draft responses to see your boundary note.",
     editNote: "You can edit this boundary before copying or exporting it.",
-    crossTools: "RELATED TOOLS", boundaryCheck: "Boundary Check", currentTool: "Boundary Scripts", uncertainty: "Uncertainty Sandbox",
-    home: "All tools", footer: "BOUNDARY_SCRIPTS / v0.1 · LOCAL / RULE-BASED",
+    crossTools: "RELATED TOOLS", boundaryCheck: "Boundary Check", currentTool: "Boundary Scripts",
+    nextToolsTitle: "WHERE TO GO NEXT", nextToolsLead: "A reply is easier to send when your boundary and fallback plan are clear.",
+    boundaryStep: "Before drafting — clarify the boundary",
+    boundaryDescription: "Get a keyword-based reflection on likely task ownership, estimated mental load, and one possible next step.",
+    boundaryLink: "Open Boundary Check →",
+    sandboxStep: "Before sending — consider possible outcomes",
+    sandboxDescription: "Estimate the impact and likelihood of the situation, then list resources and fallback options you could draw on.",
+    sandboxLink: "Open Uncertainty Sandbox ↗",
+    footer: "BOUNDARY_SCRIPTS / v0.1 · LOCAL / RULE-BASED",
     start: "I hear you. ",
     warmTail: {
       work: {
@@ -166,8 +175,15 @@ const COPY: Record<Language, Copy> = {
     cardTitle: "边界记录卡", copyCard: "复制记录卡", downloadPng: "下载 PNG",
     downloaded: "PNG 卡片已下载。", noResult: "填写情况并生成回应后，会显示边界记录卡。",
     editNote: "复制或导出之前，可以修改这份边界记录。",
-    crossTools: "相关工具", boundaryCheck: "边界检查", currentTool: "边界回应草稿", uncertainty: "不确定性沙盒",
-    home: "查看全部工具", footer: "BOUNDARY_SCRIPTS / v0.1 · 本地运行 / 规则式提示",
+    crossTools: "相关工具", boundaryCheck: "边界检查", currentTool: "边界回应草稿",
+    nextToolsTitle: "下一步可以去哪", nextToolsLead: "先理清边界和备用方案，再决定如何回应。",
+    boundaryStep: "起草回应前 · 先理清边界",
+    boundaryDescription: "查看基于关键词生成的参考建议，包括任务归属、预估心理负担和可考虑的下一步。",
+    boundaryLink: "打开边界检查 →",
+    sandboxStep: "发送前 · 想一想可能结果",
+    sandboxDescription: "估计当前情况的影响程度和发生可能性，再列出可用资源和备用方案。",
+    sandboxLink: "打开不确定性沙盒 ↗",
+    footer: "BOUNDARY_SCRIPTS / v0.1 · 本地运行 / 规则式提示",
     start: "我理解。",
     warmTail: {
       work: {
@@ -624,11 +640,21 @@ export default function BoundaryScriptsTool() {
 
         <p className={styles.statusMessage} role="status" aria-live="polite">{status}</p>
 
-        <nav className={styles.relatedTools} aria-label={copy.crossTools}>
-          <span>{copy.crossTools}</span>
-          <Link href="/tools/boundary-calculator">01 / {copy.boundaryCheck}</Link>
-          <a href="https://uncertainty-sandbox.vercel.app/" target="_blank" rel="noreferrer">02 / {copy.uncertainty}</a>
-          <a href="https://lunajlee.com/">{copy.home} ↗</a>
+        <nav className={styles.relatedTools} aria-label={copy.nextToolsTitle}>
+          <p className={styles.relatedEyebrow}>{copy.nextToolsTitle}</p>
+          <p className={styles.relatedLead}>{copy.nextToolsLead}</p>
+          <div className={styles.relatedGrid}>
+            <Link className={styles.relatedCard} href="/tools/boundary-calculator">
+              <strong>{copy.boundaryStep}</strong>
+              <span>{copy.boundaryDescription}</span>
+              <em>{copy.boundaryLink}</em>
+            </Link>
+            <a className={styles.relatedCard} href="https://uncertainty-sandbox.vercel.app/" target="_blank" rel="noreferrer">
+              <strong>{copy.sandboxStep}</strong>
+              <span>{copy.sandboxDescription}</span>
+              <em>{copy.sandboxLink}</em>
+            </a>
+          </div>
         </nav>
 
         <footer className={styles.footer}>
