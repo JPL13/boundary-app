@@ -36,7 +36,7 @@ const COPY: Record<Language, Copy> = {
     intro: "Describe the situation, choose the context that fits, and shape a response you can make your own.",
     language: "Language", english: "English", chinese: "中文",
     stepOne: "STEP 01 / SITUATION & CONTEXT", scenarioLabel: "What is happening?",
-    scenarioHint: "Your description is included as context in each draft. The tool does not interpret its meaning.",
+    scenarioHint: "Your situation appears separately above and is not repeated inside each draft. The tool does not interpret its meaning.",
     scenarioPlaceholder: "Describe the request, pressure, or situation you want to respond to…",
     relationshipLabel: "Relationship context", capacityLabel: "Your current bandwidth",
     ruleLabel: "Your boundary or limit (optional)",
@@ -147,7 +147,7 @@ const COPY: Record<Language, Copy> = {
     intro: "描述情况，选择关系和精力状态，再把回应改成适合自己的表达。",
     language: "语言", english: "English", chinese: "中文",
     stepOne: "步骤 01 / 情况与关系", scenarioLabel: "发生了什么？",
-    scenarioHint: "你填写的情况会作为背景显示在每条草稿中；工具不会解读其含义。",
+    scenarioHint: "你描述的情况会单独显示在上方，不会在每条草稿中重复。工具不会解读其含义。",
     scenarioPlaceholder: "描述你想回应的请求、压力或情况……",
     relationshipLabel: "关系场景", capacityLabel: "你目前的精力余量",
     ruleLabel: "你的边界或限制（选填）", ruleHint: "简短表达即可，可在下方卡片中修改。",
@@ -289,19 +289,11 @@ const PRESETS: Array<{ relationship: Relationship; scenario: Record<Language, st
   },
 ];
 
-function compactScenario(value: string) {
-  const normalized = value.trim().replace(/\s+/g, " ");
-  if (normalized.length <= 110) return normalized;
-  return normalized.slice(0, 107).trimEnd() + "…";
-}
-
-function makeReplies(input: ToolInput, language: Language, copy: Copy) {
-  const cue = compactScenario(input.scenario);
-  const prefix = language === "en" ? "About “" + cue + "”: " : "关于“" + cue + "”：";
+function makeReplies(relationship: Relationship, capacity: Capacity, copy: Copy) {
   return [
-    prefix + copy.start + copy.warmTail[input.relationship][input.capacity],
-    prefix + copy.clearTail[input.relationship][input.capacity],
-    prefix + copy.briefTail[input.relationship][input.capacity],
+    copy.start + copy.warmTail[relationship][capacity],
+    copy.clearTail[relationship][capacity],
+    copy.briefTail[relationship][capacity],
   ];
 }
 
@@ -336,7 +328,7 @@ export default function BoundaryScriptsTool() {
   const recommendation = copy.recommendation[relationship][capacity];
   const boundary = rule.trim() || copy.defaultRules[relationship][capacity];
   const input = useMemo<ToolInput>(() => ({ scenario, relationship, capacity, rule }), [scenario, relationship, capacity, rule]);
-  const generatedReplies = hasDraft ? makeReplies(input, language, copy) : [];
+  const generatedReplies = hasDraft ? makeReplies(relationship, capacity, copy) : [];
   const replies = editedReplies ?? generatedReplies;
 
   function invalidateDraft() {

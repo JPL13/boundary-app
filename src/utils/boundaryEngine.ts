@@ -8,7 +8,8 @@ export class BoundaryEngine {
   public static evaluateTask(context: AssessmentContext): AssessmentResult {
     const text = `${context.triggerEvent} ${context.primarySubject} ${context.perceivedImpact}`.toLowerCase();
 
-    const isChildTask = /\b(child|children|kid|kids|daughter|son|study|practice|violin|homework|performance|score|grade|school)\b/i.test(text);
+    const isChildTask = /\b(child|children|kid|kids|daughter|son|study|practice|violin|homework|performance|score|grade|school)\b/i.test(text)
+      || /(孩子|子女|女儿|儿子|作业|学校|学习|练习|成绩)/.test(text);
     if (isChildTask) {
       return {
         owner: "CHILD",
@@ -20,7 +21,8 @@ export class BoundaryEngine {
       };
     }
 
-    const isFamilyTask = /\b(family|parents?|mother|father|relatives?|in-laws?|opinion|judgment|criticism|unsolicited advice|wedding pressure|nagging)\b/i.test(text);
+    const isFamilyTask = /\b(family|parents?|mother|father|relatives?|in-laws?|opinion|judgment|criticism|unsolicited advice|wedding pressure|nagging)\b/i.test(text)
+      || /(家人|父母|妈妈|母亲|爸爸|父亲|亲戚|岳父|岳母|婆家|建议|批评|婚礼|唠叨)/.test(text);
     if (isFamilyTask) {
       return {
         owner: "FAMILY",
@@ -32,7 +34,8 @@ export class BoundaryEngine {
       };
     }
 
-    const isSpouseTask = /\b(partner|spouse|husband|wife|communication|argument|marriage)\b/i.test(text);
+    const isSpouseTask = /\b(partner|spouse|husband|wife|communication|argument|marriage)\b/i.test(text)
+      || /(伴侣|配偶|丈夫|妻子|沟通|争吵|婚姻)/.test(text);
     if (isSpouseTask) {
       return {
         owner: "SPOUSE",
@@ -44,9 +47,11 @@ export class BoundaryEngine {
       };
     }
 
-    const hasDirectWorkSignal = /\b(workplace|office|boss|colleagues?|coworkers?|manager|slack|email|overtime|overwork|weekend shift|working late)\b/i.test(text);
-    const hasWorkProjectDeadline = /\b(projects?|deadlines?)\b/i.test(text)
-      && !/\b(side project|indie saas|my project)\b/i.test(text);
+    const hasDirectWorkSignal = /\b(workplace|office|boss|colleagues?|coworkers?|manager|slack|email|overtime|overwork|weekend shift|working late)\b/i.test(text)
+      || /(职场|办公室|老板|同事|经理|加班|过度工作|周末班|工作到很晚|工作邮件)/.test(text);
+    const hasWorkProjectDeadline = (/\b(projects?|deadlines?)\b/i.test(text)
+      && !/\b(side project|indie saas|my project)\b/i.test(text))
+      || /(项目|截止日期|期限)/.test(text);
     if (hasDirectWorkSignal || hasWorkProjectDeadline) {
       return {
         owner: "COLLEAGUE",
@@ -58,7 +63,8 @@ export class BoundaryEngine {
       };
     }
 
-    const isIndieOrAnxiety = /\b(saas|indie|startup|launch|user|code|revenue|future|macro|economic|job|anxious|anxiety|overthinking)\b/i.test(text);
+    const isIndieOrAnxiety = /\b(saas|indie|startup|launch|user|code|revenue|future|macro|economic|job|anxious|anxiety|overthinking)\b/i.test(text)
+      || /(创业|上线|用户|代码|收入|未来|经济|工作|焦虑|担心|想太多)/.test(text);
     if (isIndieOrAnxiety) {
       return {
         owner: "USER",

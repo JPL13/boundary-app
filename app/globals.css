@@ -31,6 +31,11 @@ button, textarea { font: inherit; }
   font-size: 12px; letter-spacing: .08em;
 }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 600; }
+.masthead-tools { display: flex; align-items: center; gap: 18px; }
+.language-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); }
+.language-switch button { min-height: 32px; padding: 0 9px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; }
+.language-switch button.language-active { background: var(--panel); color: var(--text); }
+.language-switch button:hover { color: var(--focus); }
 .status-dot {
   width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
   box-shadow: 0 0 10px color-mix(in srgb, var(--accent), transparent 65%);
@@ -106,6 +111,8 @@ h1 { margin: 0; font-size: clamp(36px, 6vw, 56px); font-weight: 500; letter-spac
   .terminal { width: min(100% - 32px, 1040px); }
   .masthead { min-height: 56px; font-size: 10px; }
   .masthead-note { text-align: right; }
+  .masthead-tools { gap: 8px; }
+  .language-switch button { min-height: 34px; padding: 0 7px; font-size: 10px; }
   .workspace { padding-top: 56px; }
   .command-form { margin-top: 32px; padding: 16px; }
   .form-footer { align-items: stretch; flex-direction: column; }
