@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { BoundaryEngine } from "@/utils/boundaryEngine";
 import type { AssessmentResult } from "@/types/boundary";
+import Link from "next/link";
 
 export default function BoundaryCalculatorPage() {
   const [triggerEvent, setTriggerEvent] = useState("");
@@ -36,6 +37,9 @@ export default function BoundaryCalculatorPage() {
           <p className="lede">
             Describe the situation. Sort what belongs to you from what doesn’t,
             then choose one clear next step.
+          </p>
+          <p className="related-tool-link">
+            Need words for a response? <Link href="/tools/boundary-scripts">Draft a boundary script →</Link>
           </p>
         </div>
 

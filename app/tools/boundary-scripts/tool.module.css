@@ -1,0 +1,104 @@
+.terminal { width: min(100% - 48px, 1040px); margin: 0 auto; }
+.masthead { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; letter-spacing: .06em; }
+.wordmark { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 10px; color: var(--text); font-weight: 600; text-decoration: none; }
+.statusDot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px color-mix(in srgb, var(--accent), transparent 65%); }
+.headerNav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 18px; }
+.headerNav a, .relatedTools a { color: var(--muted); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
+.headerNav a:hover, .headerNav a[aria-current="page"], .relatedTools a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.mastheadNote { flex: 0 0 auto; text-align: right; }
+.workspace { width: min(100%, 760px); margin: 0 auto; padding: clamp(48px, 8vh, 88px) 0 40px; }
+.intro { margin-bottom: 34px; }
+.eyebrow, .stepLabel, .resultLabel, .readoutHead, .footer, .presets > span, .relatedTools > span { color: var(--muted); font-size: 11px; letter-spacing: .11em; text-transform: uppercase; }
+.eyebrow { margin: 0 0 14px; }
+.titleRow { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.titleRow h1 { max-width: 14ch; margin: 0; font-size: clamp(34px, 5vw, 52px); font-weight: 500; letter-spacing: -.06em; line-height: 1.08; }
+.lede { max-width: 62ch; margin: 16px 0 0; color: #b3beb7; font-size: 15px; }
+.languageSwitch { display: flex; flex: 0 0 auto; gap: 4px; padding: 3px; border: 1px solid var(--line); }
+.languageSwitch button { min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; }
+.languageSwitch .languageActive { background: var(--panel); color: var(--text); }
+.commandForm { padding: 20px; border: 1px solid var(--line); border-top: 2px solid var(--accent); background: var(--panel); }
+.sectionHeading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.stepLabel { margin: 0; }
+.sectionHeading h2 { margin: 0; color: var(--text); font-size: 17px; font-weight: 500; }
+.presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.presets > span { flex-basis: 100%; margin-bottom: 2px; }
+.presets button, .scriptTop button, .actions button { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; font: inherit; font-size: 12px; }
+.presets button:hover, .scriptTop button:hover, .actions button:hover { border-color: var(--accent); color: var(--accent); }
+.fieldLabel, .fieldGroup label, .protocolRows label { display: block; margin-bottom: 7px; color: var(--text); font-size: 13px; font-weight: 500; }
+.commandForm textarea, .fieldGroup input, .fieldGroup select, .scriptItem textarea, .protocolRows textarea { display: block; width: 100%; border: 1px solid var(--line); border-radius: 0; background: var(--bg); color: var(--text); font: inherit; font-size: 14px; line-height: 1.6; }
+.commandForm textarea { min-height: 112px; padding: 13px; resize: vertical; }
+.commandForm textarea::placeholder, .fieldGroup input::placeholder { color: var(--muted); opacity: 1; }
+.commandForm textarea:focus, .fieldGroup input:focus, .fieldGroup select:focus, .scriptItem textarea:focus, .protocolRows textarea:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fieldMeta { display: flex; justify-content: space-between; gap: 14px; margin-top: 6px; color: var(--muted); font-size: 11px; }
+.fieldMeta p { margin: 0; }
+.fieldMeta span, .inputMeta span:last-child { flex: 0 0 auto; }
+.controlGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.fieldGroup { min-width: 0; }
+.fieldGroup select, .fieldGroup input { min-height: 46px; padding: 8px 10px; }
+.fieldGroup select { cursor: pointer; }
+.fieldGroup:last-child { grid-column: 1 / -1; }
+.inputMeta { display: flex; justify-content: space-between; gap: 12px; margin-top: 5px; color: var(--muted); font-size: 11px; }
+.inputMeta span:first-child { line-height: 1.45; }
+.formFooter { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.privacyNote .resultLabel { margin: 0 0 4px; }
+.privacyNote p { margin: 0; color: var(--muted); font-size: 12px; }
+.primaryButton { min-height: 48px; flex: 0 0 auto; padding: 0 16px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+.primaryButton:hover { filter: brightness(1.08); }
+.primaryButton span { margin-left: 9px; }
+.readout { margin-top: 22px; border: 1px solid var(--line); background: var(--panel); }
+.readoutHead { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.readoutHead h2 { margin: 0; color: var(--text); font: inherit; letter-spacing: inherit; }
+.readoutHead > span { color: var(--accent); text-align: right; }
+.emptyState { margin: 0; padding: 24px 16px; color: #b3beb7; font-size: 13px; }
+.emptyState span { color: var(--accent); }
+.resultBody { padding: 0 16px 18px; }
+.resultBlock, .recommendationBlock { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.resultLabel { margin: 0 0 8px; font-size: 10px; }
+.contextText, .recommendationBlock > p:last-child { margin: 0; color: #d0d8d2; font-size: 14px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.scriptSection { padding: 20px 0; }
+.scriptHeading { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+.scriptHeading h3 { margin: 0; color: var(--text); font-size: 15px; font-weight: 500; }
+.scriptHeading p { max-width: 45ch; margin: 0; color: var(--muted); font-size: 11px; text-align: right; }
+.scriptList { display: grid; gap: 12px; }
+.scriptItem { padding: 14px; border: 1px solid var(--line); background: var(--bg); }
+.scriptTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.scriptTop label { color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+.scriptTop button { min-height: 44px; padding-inline: 12px; }
+.scriptItem textarea, .protocolRows textarea { min-height: 90px; padding: 10px; resize: vertical; }
+.protocolCard { margin-top: 4px; padding: 18px; border: 1px solid var(--accent); background: var(--bg); }
+.protocolHeader { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--line); }
+.protocolHeader .resultLabel { margin-bottom: 4px; color: var(--accent); }
+.protocolHeader h3 { margin: 0; font-size: 19px; font-weight: 500; }
+.protocolHeader > span { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.protocolRows > div { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.protocolRows > div > span, .protocolRows label { margin: 0 0 6px; color: var(--accent); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.protocolRows p { margin: 0; color: #d0d8d2; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.protocolRows textarea { margin-top: 7px; min-height: 68px; }
+.protocolWarning { margin: 14px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.protocolEditNote { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.readoutFoot { margin: 0; padding: 14px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.5; }
+.statusMessage { min-height: 22px; margin: 8px 0; color: var(--accent); font-size: 12px; }
+.relatedTools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 12px; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 18px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 10px; }
+
+@media (max-width: 760px) {
+  .terminal { width: min(100% - 32px, 1040px); }
+  .masthead { min-height: 60px; flex-wrap: wrap; padding: 10px 0; }
+  .headerNav { order: 3; flex-basis: 100%; justify-content: flex-start; }
+  .workspace { padding-top: 48px; }
+  .titleRow { flex-direction: column; }
+  .languageSwitch { align-self: flex-start; }
+}
+@media (max-width: 560px) {
+  .commandForm { padding: 16px; }
+  .controlGrid { grid-template-columns: 1fr; }
+  .fieldGroup:last-child { grid-column: auto; }
+  .sectionHeading, .scriptHeading { align-items: flex-start; flex-direction: column; }
+  .scriptHeading p { text-align: left; }
+  .formFooter { align-items: stretch; flex-direction: column; }
+  .primaryButton { width: 100%; }
+  .protocolCard { padding: 14px; }
+  .relatedTools { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .fieldMeta { align-items: flex-start; flex-direction: column; }
+}

@@ -43,6 +43,9 @@ button, textarea { font: inherit; }
 .eyebrow span { color: var(--accent); margin-left: 8px; }
 h1 { margin: 0; font-size: clamp(36px, 6vw, 56px); font-weight: 500; letter-spacing: -.07em; line-height: 1.08; }
 .lede { max-width: 62ch; margin: 20px 0 0; color: #b3beb7; font-size: 15px; }
+.related-tool-link { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+.related-tool-link a { color: var(--accent); text-underline-offset: 3px; }
+.related-tool-link a:hover { color: var(--focus); }
 .command-form { margin-top: 44px; padding: 20px; background: var(--panel); border: 1px solid var(--line); }
 .command-form label {
   display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
